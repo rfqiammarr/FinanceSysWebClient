@@ -6,6 +6,7 @@ import {
 } from 'react-router-dom';
 import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
+import { appTheme } from './theme';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -14,7 +15,7 @@ import './App.css';
 
 function App() {
   return (
-    <MantineProvider>
+    <MantineProvider theme={appTheme} defaultColorScheme="light">
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />

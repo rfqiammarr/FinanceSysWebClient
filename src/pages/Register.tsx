@@ -9,6 +9,7 @@ import {
   Text,
   Anchor,
   Stack,
+  Box,
 } from '@mantine/core';
 import { useNavigate, Link } from 'react-router-dom';
 
@@ -24,10 +25,7 @@ export default function Register() {
   const navigate = useNavigate();
 
   const handleChange = (field: string, value: string) => {
-    setFormData({
-      ...formData,
-      [field]: value,
-    });
+    setFormData({ ...formData, [field]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -40,15 +38,7 @@ export default function Register() {
     }
 
     setLoading(true);
-
     try {
-      // TODO: Implementasi register API
-      console.log('Register attempt:', {
-        fullName: formData.fullName,
-        email: formData.email,
-      });
-
-      // Simulated register - replace dengan API call
       if (
         formData.fullName &&
         formData.email &&
@@ -57,8 +47,7 @@ export default function Register() {
       ) {
         navigate('/login');
       }
-    } catch (error) {
-      console.error('Register error:', error);
+    } catch {
       setError('Gagal melakukan registrasi');
     } finally {
       setLoading(false);
@@ -66,67 +55,110 @@ export default function Register() {
   };
 
   return (
-    <Container size={420} my={40}>
-      <Title ta="center" mb={10}>
-        Daftar Akun
-      </Title>
-      <Text c="dimmed" size="sm" ta="center" mb={30}>
-        Sudah punya akun?{' '}
-        <Anchor to="/login" component={Link} size="sm">
-          Login di sini
-        </Anchor>
-      </Text>
+    <Box
+      style={{
+        minHeight: '100vh',
+        minHeight: '100dvh',
+        background: 'var(--color-bg)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 'max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))',
+      }}
+    >
+      <Container
+        size={420}
+        w="100%"
+        style={{ paddingLeft: 16, paddingRight: 16 }}
+      >
+        <Title
+          ta="center"
+          mb={8}
+          style={{
+            fontWeight: 700,
+            letterSpacing: '-0.02em',
+            color: 'var(--color-text)',
+            fontSize: 'clamp(1.5rem, 5vw, 1.75rem)',
+          }}
+        >
+          Buat akun
+        </Title>
+        <Text c="dimmed" size="sm" ta="center" mb={24}>
+          Sudah punya akun?{' '}
+          <Anchor to="/login" component={Link} size="sm" fw={500}>
+            Login di sini
+          </Anchor>
+        </Text>
 
-      <Paper withBorder shadow="md" p={30} mt={30} radius="md">
-        <form onSubmit={handleSubmit}>
-          <Stack gap="md">
-            {error && (
-              <Text c="red" size="sm">
-                {error}
-              </Text>
-            )}
+        <Paper
+          p="md"
+          radius="md"
+          className="app-card"
+          style={{
+            border: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-bg-elevated)',
+            boxShadow: 'var(--shadow-md)',
+          }}
+        >
+          <Box style={{ padding: 16 }}>
+            <form onSubmit={handleSubmit}>
+              <Stack gap="md">
+                {error && (
+                  <Text c="red" size="sm">
+                    {error}
+                  </Text>
+                )}
 
-            <TextInput
-              label="Nama Lengkap"
-              placeholder="John Doe"
-              value={formData.fullName}
-              onChange={(e) => handleChange('fullName', e.currentTarget.value)}
-              required
-            />
+                <TextInput
+                  label="Nama Lengkap"
+                  placeholder="John Doe"
+                  value={formData.fullName}
+                  onChange={(e) => handleChange('fullName', e.currentTarget.value)}
+                  required
+                />
 
-            <TextInput
-              label="Email"
-              placeholder="your@email.com"
-              type="email"
-              value={formData.email}
-              onChange={(e) => handleChange('email', e.currentTarget.value)}
-              required
-            />
+                <TextInput
+                  label="Email"
+                  placeholder="nama@perusahaan.com"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleChange('email', e.currentTarget.value)}
+                  required
+                />
 
-            <PasswordInput
-              label="Password"
-              placeholder="Your password"
-              value={formData.password}
-              onChange={(e) => handleChange('password', e.currentTarget.value)}
-              required
-            />
+                <PasswordInput
+                  label="Password"
+                  placeholder="••••••••"
+                  value={formData.password}
+                  onChange={(e) => handleChange('password', e.currentTarget.value)}
+                  required
+                />
 
-            <PasswordInput
-              label="Konfirmasi Password"
-              placeholder="Confirm password"
-              value={formData.confirmPassword}
-              onChange={(e) =>
-                handleChange('confirmPassword', e.currentTarget.value)
-              }
-              required
-            />
+                <PasswordInput
+                  label="Konfirmasi Password"
+                  placeholder="••••••••"
+                  value={formData.confirmPassword}
+                  onChange={(e) =>
+                    handleChange('confirmPassword', e.currentTarget.value)
+                  }
+                  required
+                />
 
-            <Button fullWidth type="submit" loading={loading}>
-              Daftar
-            </Button>
-          </Stack>
-        </form>
-      </Paper>
-    </Container>
+                <Button
+                  fullWidth
+                  type="submit"
+                  loading={loading}
+                  mt="sm"
+                  size="md"
+                  style={{ fontWeight: 600, minHeight: 44 }}
+                >
+                  Daftar
+                </Button>
+              </Stack>
+            </form>
+          </Box>
+        </Paper>
+      </Container>
+    </Box>
   );
 }

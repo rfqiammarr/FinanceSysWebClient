@@ -10,6 +10,7 @@ import {
   Group,
   Anchor,
   Stack,
+  Box,
 } from '@mantine/core';
 import { useNavigate, Link } from 'react-router-dom';
 
@@ -24,10 +25,6 @@ export default function Login() {
     setLoading(true);
 
     try {
-      // TODO: Implementasi login API
-      console.log('Login attempt:', { email, password });
-
-      // Simulated login - replace dengan API call
       if (email && password) {
         navigate('/dashboard');
       }
@@ -39,49 +36,95 @@ export default function Login() {
   };
 
   return (
-    <Container size={420} my={40}>
-      <Title ta="center" mb={10}>
-        Login
-      </Title>
-      <Text c="dimmed" size="sm" ta="center" mb={30}>
-        Belum punya akun?{' '}
-        <Anchor to="/register" component={Link} size="sm">
-          Daftar di sini
-        </Anchor>
-      </Text>
+    <Box
+      style={{
+        minHeight: '100vh',
+        minHeight: '100dvh',
+        background: 'var(--color-bg)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 'max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left))',
+      }}
+    >
+      <Container
+        size={420}
+        w="100%"
+        style={{
+          paddingLeft: 16,
+          paddingRight: 16,
+        }}
+      >
+        <Title
+          ta="center"
+          mb={8}
+          style={{
+            fontWeight: 700,
+            letterSpacing: '-0.02em',
+            color: 'var(--color-text)',
+            fontSize: 'clamp(1.5rem, 5vw, 1.75rem)',
+          }}
+        >
+          Welcome back
+        </Title>
+        <Text c="dimmed" size="sm" ta="center" mb={24}>
+          Belum punya akun?{' '}
+          <Anchor to="/register" component={Link} size="sm" fw={500}>
+            Daftar di sini
+          </Anchor>
+        </Text>
 
-      <Paper withBorder shadow="md" p={30} mt={30} radius="md">
-        <form onSubmit={handleSubmit}>
-          <Stack gap="md">
-            <TextInput
-              label="Email"
-              placeholder="your@email.com"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.currentTarget.value)}
-              required
-            />
+        <Paper
+          p="md"
+          radius="md"
+          className="app-card"
+          style={{
+            border: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-bg-elevated)',
+            boxShadow: 'var(--shadow-md)',
+          }}
+        >
+          <Box style={{ padding: 16 }}>
+            <form onSubmit={handleSubmit}>
+              <Stack gap="md">
+                <TextInput
+                  label="Email"
+                  placeholder="nama@perusahaan.com"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.currentTarget.value)}
+                  required
+                />
 
-            <PasswordInput
-              label="Password"
-              placeholder="Your password"
-              value={password}
-              onChange={(e) => setPassword(e.currentTarget.value)}
-              required
-            />
+                <PasswordInput
+                  label="Password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.currentTarget.value)}
+                  required
+                />
 
-            <Group justify="space-between" mt="md">
-              <Anchor component="button" type="button" c="dimmed" size="xs">
-                Lupa password?
-              </Anchor>
-            </Group>
+                <Group justify="flex-end" mt="xs">
+                  <Anchor component="button" type="button" c="dimmed" size="xs">
+                    Lupa password?
+                  </Anchor>
+                </Group>
 
-            <Button fullWidth type="submit" loading={loading}>
-              Login
-            </Button>
-          </Stack>
-        </form>
-      </Paper>
-    </Container>
+                <Button
+                  fullWidth
+                  type="submit"
+                  loading={loading}
+                  mt="sm"
+                  size="md"
+                  style={{ fontWeight: 600, minHeight: 44 }}
+                >
+                  Masuk
+                </Button>
+              </Stack>
+            </form>
+          </Box>
+        </Paper>
+      </Container>
+    </Box>
   );
 }

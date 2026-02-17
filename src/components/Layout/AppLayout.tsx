@@ -12,7 +12,6 @@ import {
   Text,
   Button,
   ThemeIcon,
-  useMantineTheme,
   Tooltip,
   Divider,
   Burger,
@@ -44,7 +43,6 @@ interface NavItem {
 export default function AppLayout({ children }: AppLayoutProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const theme = useMantineTheme();
   const isDesktop = useMediaQuery('(min-width: 48em)');
   const [mobileOpened, { toggle: toggleMobile, close: closeMobile }] =
     useDisclosure(false);
@@ -95,24 +93,17 @@ export default function AppLayout({ children }: AppLayoutProps) {
           }}
           styles={{
             root: {
-              padding: sidebarCollapsed ? '8px' : '12px 16px',
-              borderRadius: '8px',
-              transition: 'all 200ms ease',
-              marginBottom: '4px',
-              backgroundColor: active ? theme.colors.blue[0] : 'transparent',
+              padding: sidebarCollapsed ? '8px' : '10px 14px',
+              borderRadius: '6px',
+              marginBottom: '2px',
               borderLeft: active
-                ? `3px solid ${theme.colors.blue[6]}`
+                ? `3px solid var(--color-accent, #2383e2)`
                 : '3px solid transparent',
-              '&:hover': {
-                backgroundColor: active
-                  ? theme.colors.blue[0]
-                  : theme.colors.gray[0],
-              },
             },
             label: {
               fontSize: '14px',
               fontWeight: 500,
-              color: active ? theme.colors.blue[7] : theme.colors.gray[7],
+              color: active ? 'var(--color-accent)' : 'var(--color-text)',
             },
           }}
         />
@@ -144,9 +135,8 @@ export default function AppLayout({ children }: AppLayoutProps) {
     >
       {/* Header */}
       <AppShell.Header className={classes.header}>
-        <Group justify="space-between" h="100%" px={{ base: 'sm', sm: 'md' }} wrap="nowrap">
-          {/* Left side: Hamburger (always visible) & Logo */}
-          <Group gap={{ base: 'xs', sm: 'md' }} wrap="nowrap" style={{ flexShrink: 0 }}>
+        <div className={classes.headerInner}>
+          <div className={classes.headerLeft}>
             <Box className={classes.burgerWrapper}>
               <Burger
                 opened={burgerOpened}
@@ -155,21 +145,19 @@ export default function AppLayout({ children }: AppLayoutProps) {
                 aria-label="Toggle navigation"
               />
             </Box>
-            <Box>
-              <Text fw={700} size={{ base: 'md', sm: 'lg' }} c="blue">
-                FinanceSystem
-              </Text>
-            </Box>
-          </Group>
+            <Text component="span" size="lg" className={classes.logoText}>
+              Finance System
+            </Text>
+          </div>
 
-          {/* Right side: Features */}
-          <Group gap="md">
+          <div className={classes.headerRight}>
             <Tooltip label="Cari">
               <ThemeIcon
                 variant="light"
                 size="lg"
                 radius="md"
                 className={classes.headerIcon}
+                aria-hidden
               >
                 <IconSearch size={18} />
               </ThemeIcon>
@@ -181,17 +169,17 @@ export default function AppLayout({ children }: AppLayoutProps) {
                 size="lg"
                 radius="md"
                 className={classes.headerIcon}
+                aria-hidden
               >
                 <IconBell size={18} />
               </ThemeIcon>
             </Tooltip>
 
-            {/* User Menu */}
-            <Menu shadow="md" width={220} position="bottom-end">
+            <Menu shadow="md" width={260} position="bottom-end" closeOnClickOutside closeOnEscape>
               <Menu.Target>
                 <Group gap="sm" className={classes.userMenu}>
-                  <Box>
-                    <Text fw={500} size="sm">
+                  <Box className={classes.userMenuName}>
+                    <Text fw={500} size="sm" lineClamp={1}>
                       Abdullah Ibraheem
                     </Text>
                     <Text size="xs" c="dimmed">
@@ -229,8 +217,8 @@ export default function AppLayout({ children }: AppLayoutProps) {
                 </Menu.Item>
               </Menu.Dropdown>
             </Menu>
-          </Group>
-        </Group>
+          </div>
+        </div>
       </AppShell.Header>
 
       {/* Sidebar */}
@@ -244,12 +232,11 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <Text
               size="xs"
               fw={700}
-              c="dimmed"
               px="md"
-              py="md"
-              className={sidebarCollapsed ? classes.hidden : ''}
+              py="xs"
+              className={sidebarCollapsed ? classes.hidden : classes.sidebarSectionLabel}
             >
-              MENU UTAMA
+              Menu
             </Text>
             {navItems.map((item) => (
               <NavItemComponent key={item.link} {...item} />
@@ -261,12 +248,11 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <Text
               size="xs"
               fw={700}
-              c="dimmed"
               px="md"
-              py="md"
-              className={sidebarCollapsed ? classes.hidden : ''}
+              py="xs"
+              className={sidebarCollapsed ? classes.hidden : classes.sidebarSectionLabel}
             >
-              LAINNYA
+              Settings
             </Text>
             {settingsItems.map((item) => (
               <NavItemComponent key={item.link} {...item} />
@@ -278,17 +264,13 @@ export default function AppLayout({ children }: AppLayoutProps) {
             <Divider />
             <Box
               p="md"
-              style={{
-                borderRadius: '8px',
-                backgroundColor: theme.colors.blue[0],
-              }}
-              className={sidebarCollapsed ? classes.hidden : ''}
+              className={sidebarCollapsed ? classes.hidden : classes.upgradeCard}
             >
               <Group justify="space-between" mb="xs">
-                <Text fw={600} size="sm">
+                <Text fw={600} size="sm" c="var(--color-accent)">
                   Pro Plan
                 </Text>
-                <IconCreditCard size={16} color={theme.colors.blue[6]} />
+                <IconCreditCard size={16} style={{ color: 'var(--color-accent)' }} />
               </Group>
               <Text size="xs" c="dimmed" mb="md">
                 Upgrade untuk fitur unlimited
@@ -310,22 +292,15 @@ export default function AppLayout({ children }: AppLayoutProps) {
       </AppShell.Navbar>
 
       {/* Main Content */}
-      <AppShell.Main
-        className={classes.main}
-        style={{
-          backgroundColor: '#e8eaed',
-          padding: 0,
-          margin: 0,
-        }}
-      >
+      <AppShell.Main className={classes.main} style={{ padding: 0, margin: 0 }}>
         <div className={classes.mainContent}>{children}</div>
       </AppShell.Main>
 
       {/* Footer */}
       <AppShell.Footer className={classes.footer}>
-        <Group justify="space-between" h="100%" px={{ base: 'sm', sm: 'md' }}>
-          <Text size="sm" c="dimmed">
-            &copy; 2025 FinanceSystem. All rights reserved.
+        <Group justify="center" h="100%" className={classes.footerInner}>
+          <Text size="xs" c="dimmed" ta="center">
+            &copy; 2026 Finance System
           </Text>
         </Group>
       </AppShell.Footer>

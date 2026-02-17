@@ -1,94 +1,225 @@
+/* Notion-style layout – responsive */
 .header {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  border-bottom: 1px solid #e9ecef;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: var(--color-bg-elevated, #ffffff);
+  border-bottom: 1px solid var(--color-border, #e9e9e7);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.04));
 }
 
-/* Keep hamburger always visible on desktop and mobile */
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  gap: 12px;
+  flex-wrap: nowrap;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 36em) {
+  .headerInner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+@media (min-width: 48em) {
+  .headerInner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 36em) {
+  .headerRight {
+    gap: 12px;
+  }
+}
+
 .burgerWrapper {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  min-width: 36px;
+  justify-content: center;
+  min-width: var(--touch-target, 44px);
+  min-height: var(--touch-target, 44px);
+  margin: -8px 0;
 }
 
-.main {
-  /* keep main background handling in layout JS or previous styles */
+.logoText {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+@media (min-width: 30em) {
+  .logoText {
+    max-width: 220px;
+  }
 }
 
 .mainContent {
-  padding: 16px 24px;
-  padding-top: calc(var(--app-shell-header-height, 60px) + 16px);
+  padding: 16px;
+  padding-top: calc(var(--mantine-app-shell-header-height, 60px) + 16px);
+  min-height: calc(100vh - var(--mantine-app-shell-header-height, 60px) - var(--footer-height, 0px));
+  background: var(--color-bg, #f7f6f3);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (min-width: 36em) {
+  .mainContent {
+    padding: 20px 24px;
+    padding-top: calc(var(--mantine-app-shell-header-height, 60px) + 20px);
+  }
 }
 
 @media (min-width: 48em) {
   .mainContent {
-    padding: 24px;
-    padding-top: calc(var(--app-shell-header-height, 60px) + 24px);
+    padding: 24px 32px;
+    padding-top: calc(var(--mantine-app-shell-header-height, 60px) + 24px);
+  }
+}
+
+@media (min-width: 62em) {
+  .mainContent {
+    padding: 28px 40px;
+    padding-top: calc(var(--mantine-app-shell-header-height, 60px) + 28px);
   }
 }
 
 .headerIcon {
   cursor: pointer;
-  transition: all 200ms ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  color: var(--color-text-secondary);
+  min-width: var(--touch-target, 44px);
+  min-height: var(--touch-target, 44px);
+}
 
-  &:hover {
-    background-color: #e7f5ff;
-  }
+.headerIcon:hover {
+  background-color: var(--color-accent-subtle) !important;
+  color: var(--color-accent);
 }
 
 .userMenu {
   cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: all 200ms ease;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  transition: background-color 0.15s ease;
+  min-height: var(--touch-target, 44px);
+  display: flex;
+  align-items: center;
+}
 
-  &:hover {
-    background-color: #f1f3f5;
+@media (min-width: 36em) {
+  .userMenu {
+    padding: 6px 12px;
+  }
+}
+
+.userMenu:hover {
+  background-color: var(--color-border-subtle);
+}
+
+.userMenuName {
+  display: none;
+}
+@media (min-width: 30em) {
+  .userMenuName {
+    display: block;
   }
 }
 
 .navbar {
-  background: #ffffff;
-  border-right: 1px solid #e9ecef;
+  background: var(--color-bg-elevated);
+  border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  transition: all 300ms ease;
+  transition: width 0.2s ease, padding 0.2s ease;
 }
 
 .navLinkRoot {
   position: relative;
-  transition: all 200ms ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
 
-  &:hover {
-    transform: translateX(4px);
-  }
+.navLinkRoot:hover {
+  background-color: var(--color-border-subtle) !important;
 }
 
 .navLinkActive {
-  background-color: #e7f5ff !important;
+  background-color: var(--color-accent-subtle) !important;
+}
 
-  .navLinkLabel {
-    color: #1971c2 !important;
-    font-weight: 600;
-  }
+.navLinkActive .navLinkLabel {
+  color: var(--color-accent) !important;
+  font-weight: 600;
 }
 
 .navLinkLabel {
   font-size: 14px;
   font-weight: 500;
-  transition: all 200ms ease;
+  transition: color 0.15s ease;
 }
 
 .footer {
-  background: linear-gradient(90deg, #e8eaed 0%, #e8eaed 100%);
-  border-top: 1px solid #e8eaed;
-  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.05);
-  justify-items: center;
+  background: var(--color-bg-elevated);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -1px 0 var(--color-border);
+}
+
+.footerInner {
+  width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 36em) {
+  .footerInner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 
 .hidden {
   display: none;
 }
 
-/* Navbar visibility & mobile drawer handled by AppShell (breakpoint + collapsed.mobile) */
+.sidebarSectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+}
+
+.upgradeCard {
+  background: var(--color-accent-subtle);
+  border: 1px solid rgba(35, 131, 226, 0.2);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 47.9375em) {
+  .upgradeCard {
+    padding: 12px !important;
+  }
+}

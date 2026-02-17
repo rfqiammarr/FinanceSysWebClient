@@ -1,68 +1,172 @@
+/* Notion-inspired enterprise design system */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: #f7f6f3;
+  --color-bg-elevated: #ffffff;
+  --color-border: #e9e9e7;
+  --color-border-subtle: #f1f1ef;
+  --color-text: #37352f;
+  --color-text-secondary: #6f6e6b;
+  --color-text-tertiary: #9b9a97;
+  --color-accent: #2383e2;
+  --color-accent-hover: #0d6bce;
+  --color-accent-subtle: #e8f4fc;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --touch-target: 44px;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color: var(--color-text);
+  background-color: var(--color-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+* {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+a {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
 }
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  font-family: var(--font-sans);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Responsive container padding */
+.page-container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 36em) {
+  .page-container {
+    padding-left: 24px;
+    padding-right: 24px;
   }
-  a:hover {
-    color: #747bff;
+}
+@media (min-width: 48em) {
+  .page-container {
+    padding-left: 32px;
+    padding-right: 32px;
   }
-  button {
-    background-color: #f9f9f9;
+}
+@media (min-width: 62em) {
+  .page-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+/* Shared card design system */
+.app-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.app-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.app-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+@media (min-width: 36em) {
+  .app-card-header {
+    padding: 18px 24px;
+  }
+}
+.app-card-body {
+  padding: 16px 20px;
+}
+@media (min-width: 36em) {
+  .app-card-body {
+    padding: 20px 24px;
+  }
+}
+.stats-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+@media (min-width: 36em) {
+  .stats-card {
+    padding: 20px 24px;
+  }
+}
+.stats-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Table scroll for mobile */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -20px;
+  padding: 0 20px;
+}
+@media (min-width: 36em) {
+  .table-wrap {
+    margin: 0 -24px;
+    padding: 0 24px;
+  }
+}
+
+/* Touch-friendly tap targets (optional augmentation) */
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: var(--touch-target);
+    min-width: var(--touch-target);
   }
 }

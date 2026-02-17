@@ -77,12 +77,9 @@ export default function RoleManagement() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.name.trim()) {
-      return;
-    }
+    if (!formData.name.trim()) return;
 
     let success = false;
-
     if (editingRole) {
       const result = await updateRole(editingRole.roleId, formData);
       success = result !== null;
@@ -100,9 +97,7 @@ export default function RoleManagement() {
   const handleDelete = async (roleId: string) => {
     if (confirm('Apakah Anda yakin ingin menghapus role ini?')) {
       const success = await deleteRole(roleId);
-      if (success) {
-        fetchRoles();
-      }
+      if (success) fetchRoles();
     }
   };
 
@@ -110,10 +105,22 @@ export default function RoleManagement() {
   const isLoading = loading || createLoading || updateLoading || deleteLoading;
 
   const rows = roles.map((role) => (
-    <Table.Tr key={role.roleId}>
-      <Table.Td>{role.roleId}</Table.Td>
-      <Table.Td fw={500}>{role.name}</Table.Td>
-      <Table.Td>{role.description || '-'}</Table.Td>
+    <Table.Tr key={role.roleId} style={{ transition: 'background-color 0.1s ease' }}>
+      <Table.Td>
+        <Text size="sm" c="dimmed" ff="monospace">
+          {role.roleId}
+        </Text>
+      </Table.Td>
+      <Table.Td>
+        <Text fw={500} size="sm" style={{ color: 'var(--color-text)' }}>
+          {role.name}
+        </Text>
+      </Table.Td>
+      <Table.Td>
+        <Text size="sm" c="dimmed">
+          {role.description || '—'}
+        </Text>
+      </Table.Td>
       <Table.Td>
         {role.createdAt && (
           <Text size="sm" c="dimmed">
@@ -124,18 +131,22 @@ export default function RoleManagement() {
       <Table.Td>
         <Group gap="xs">
           <ActionIcon
-            color="blue"
+            color="brand"
             variant="subtle"
+            size="sm"
             onClick={() => handleOpenModal(role)}
             disabled={isLoading}
+            aria-label="Edit"
           >
             <IconEdit size={16} />
           </ActionIcon>
           <ActionIcon
             color="red"
             variant="subtle"
+            size="sm"
             onClick={() => handleDelete(role.roleId)}
             disabled={isLoading}
+            aria-label="Delete"
           >
             <IconTrash size={16} />
           </ActionIcon>
@@ -146,16 +157,28 @@ export default function RoleManagement() {
 
   return (
     <>
-      <Card withBorder padding="lg" radius="md" shadow="sm" mb={20}>
-        <Card.Section withBorder inheritPadding py="md">
-          <Group justify="space-between">
-            <Text fw={700} size="lg">
+      <Card
+        withBorder
+        padding={0}
+        radius="md"
+        className="app-card"
+        style={{
+          borderColor: 'var(--color-border)',
+          backgroundColor: 'var(--color-bg-elevated)',
+          overflow: 'hidden',
+        }}
+      >
+        <Card.Section withBorder inheritPadding className="app-card-header" py="md">
+          <Group justify="space-between" wrap="wrap" gap="sm">
+            <Text fw={700} size="lg" style={{ letterSpacing: '-0.02em', color: 'var(--color-text)' }}>
               Daftar Role
             </Text>
             <Button
               leftSection={<IconPlus size={16} />}
               onClick={() => handleOpenModal()}
               disabled={isLoading}
+              size="sm"
+              fw={600}
             >
               Tambah Role
             </Button>
@@ -163,38 +186,54 @@ export default function RoleManagement() {
         </Card.Section>
 
         {error && (
-          <Alert icon={<IconAlertCircle />} color="red" mb="md">
+          <Alert
+            icon={<IconAlertCircle size={18} />}
+            color="red"
+            variant="light"
+            m="md"
+            radius="md"
+          >
             {error}
           </Alert>
         )}
 
         {loading ? (
           <Group justify="center" py="xl">
-            <Loader />
+            <Loader size="sm" />
           </Group>
         ) : (
-          <Table striped highlightOnHover>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>ID</Table.Th>
-                <Table.Th>Nama</Table.Th>
-                <Table.Th>Deskripsi</Table.Th>
-                <Table.Th>Dibuat Pada</Table.Th>
-                <Table.Th>Aksi</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {rows.length > 0 ? (
-                rows
-              ) : (
+          <Table.ScrollContainer minWidth={500} type="scrollarea">
+            <Table
+              striped
+              highlightOnHover
+              style={{
+                '--table-striped-color': 'var(--color-border-subtle)',
+              } as React.CSSProperties}
+            >
+              <Table.Thead>
                 <Table.Tr>
-                  <Table.Td colSpan={5} ta="center" py="md">
-                    Tidak ada data
-                  </Table.Td>
+                  <Table.Th>ID</Table.Th>
+                  <Table.Th>Nama</Table.Th>
+                  <Table.Th>Deskripsi</Table.Th>
+                  <Table.Th>Dibuat Pada</Table.Th>
+                  <Table.Th>Aksi</Table.Th>
                 </Table.Tr>
-              )}
-            </Table.Tbody>
-          </Table>
+              </Table.Thead>
+              <Table.Tbody>
+                {rows.length > 0 ? (
+                  rows
+                ) : (
+                  <Table.Tr>
+                    <Table.Td colSpan={5} ta="center" py="xl">
+                      <Text size="sm" c="dimmed">
+                        Tidak ada data
+                      </Text>
+                    </Table.Td>
+                  </Table.Tr>
+                )}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
         )}
       </Card>
 
@@ -203,11 +242,21 @@ export default function RoleManagement() {
         onClose={handleCloseModal}
         title={editingRole ? 'Edit Role' : 'Tambah Role Baru'}
         centered
+        radius="md"
+        size="md"
+        fullScreen="sm"
+        styles={{
+          header: { fontWeight: 600 },
+          content: {
+            border: '1px solid var(--color-border)',
+            boxShadow: 'var(--shadow-md)',
+          },
+        }}
       >
         <Stack gap="md">
           <TextInput
             label="Nama Role"
-            placeholder="e.g., Admin, User, Manager"
+            placeholder="e.g. Admin, User, Manager"
             value={formData.name}
             onChange={(e) =>
               setFormData({ ...formData, name: e.currentTarget.value })
@@ -230,14 +279,16 @@ export default function RoleManagement() {
             minRows={3}
           />
 
-          <Group justify="flex-end" mt="md">
-            <Button variant="outline" onClick={handleCloseModal}>
+          <Group justify="flex-end" mt="md" gap="sm" wrap="wrap">
+            <Button variant="default" onClick={handleCloseModal} size="sm">
               Batal
             </Button>
             <Button
               onClick={handleSubmit}
               loading={createLoading || updateLoading}
               disabled={!formData.name.trim()}
+              size="sm"
+              fw={600}
             >
               {editingRole ? 'Update' : 'Buat'} Role
             </Button>
